@@ -244,7 +244,12 @@ For a ``Greater`` operator the safe event is the intersection
 :math:`\{\exists j : G_j(x;\Theta) < 0\}`, so :math:`\sigma=-1` and
 :math:`p_s=1-\alpha`.  The scalarization is applied before the sign change,
 which is why :math:`s` is not :math:`\min_j \sigma G_j` for a ``Less``
-operator.
+operator.  The ``Less`` safe event is open: its boundary
+:math:`\{G=0\}` belongs to the failure event.  The reliability analyses use
+the closed set :math:`\{s \ge 0\}` instead, which is equivalent when the zero
+set has probability zero.  A limit state that vanishes on a set of positive
+probability, such as :math:`\max(u-x,0)`, is therefore outside the scope of
+the FORM-based algorithms.
 
 Write :math:`\beta_t=F_{\mathrm{std}}^{-1}(p_s)`, where
 :math:`F_{\mathrm{std}}` is the marginal of the standard distribution defined
@@ -284,6 +289,12 @@ negative, so that the outer loop rejects the design.  Both inner problems are
 solved with the configured inner solver, by default
 :class:`~openturns.Cobyla`, because the min-scalarization of a vector limit
 state is nonsmooth.
+
+The PMA certificate is first-order, like every FORM-based analysis: it assumes
+that the minimum of :math:`s` over the ball of radius :math:`\beta_t` is
+reached on its boundary.  A limit state that is negative inside the ball while
+non-negative on the sphere is not detected by the sphere test, so the reported
+performance measure is the sphere minimum, not the ball minimum.
 
 The joint-chance treatment is explicit.  With
 ``DoubleLoopRBDOAlgorithm.EXACT`` the algorithm uses the single scalarized

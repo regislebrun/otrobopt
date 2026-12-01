@@ -54,8 +54,10 @@ branch is therefore available at
 https://openturns.github.io/otrobopt/master/.  Without that secret, a fork
 publishes to its own GitHub Pages site at
 ``https://<owner>.github.io/otrobopt/<branch>/`` with the workflow token,
-provided that Pages is enabled on the ``gh-pages`` branch; the upstream
-repository skips the publication.  A preview is removed by the
+provided that Pages is enabled on the ``gh-pages`` branch; the workflow
+requests the Pages build explicitly after each push, because a push made with
+the workflow token does not trigger one.  The upstream repository skips the
+publication.  A preview is removed by the
 ``Clean up documentation previews`` workflow when its branch is deleted or its
 pull request is closed; it can also be removed manually with a
 ``workflow_dispatch`` run.
